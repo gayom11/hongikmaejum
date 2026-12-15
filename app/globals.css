@@ -1,0 +1,21 @@
+
+:root{--ink:#20352f;--muted:#71817b;--mint:#dff2e9;--green:#28765f;--cream:#fffdf7;--line:#e5ece7;--red:#b84b4b;--yellow:#946c19}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#f1f5f1;color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:0 auto;min-height:100vh;background:var(--cream);padding:22px 18px 42px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-size:23px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--green)}.pill{font-size:12px;color:var(--green);background:var(--mint);padding:6px 10px;border-radius:99px;font-weight:700}
+.hero{background:linear-gradient(135deg,#e5f5ec,#f4f8e9);border-radius:24px;padding:23px 20px;margin-bottom:18px}.hero small{color:var(--green);font-weight:700}.hero h1{font-size:25px;line-height:1.4;margin:9px 0}.hero p{margin:0;color:#64766d;font-size:14px;line-height:1.65}
+.tabs{display:flex;gap:8px;margin:16px 0}.tabs a{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:12px;background:#edf3ee;color:var(--green);font-size:13px;font-weight:700}.tabs a.active{background:var(--green);color:white}
+.section-title{font-size:18px;font-weight:800;margin:22px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{border:1px solid var(--line);border-radius:18px;padding:14px;background:white;min-width:0}.emoji{font-size:34px;background:#f5f8f4;border-radius:13px;height:70px;display:grid;place-items:center;margin-bottom:10px}.product h3{font-size:16px;margin:0 0 4px}.muted{font-size:12px;color:var(--muted)}.stock{font-size:13px;font-weight:700;margin-top:9px}.status{display:inline-block;font-size:11px;border-radius:99px;padding:4px 8px;background:#e8f4ec;color:#28765f;margin-top:8px}.status.low{background:#fff2d8;color:var(--yellow)}.status.out{background:#fce8e8;color:var(--red)}
+.btn{border:0;background:var(--green);color:white;padding:13px 16px;border-radius:13px;font-weight:700;width:100%;margin-top:14px}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#eaf2ed;color:var(--green)}.btn.danger{background:#a84444}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;margin-top:6px}.label{display:block;font-size:13px;font-weight:700;margin-top:14px}.notice{background:#f2f6f2;padding:13px;border-radius:12px;color:#65756d;font-size:12px;line-height:1.65;margin:14px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.admin-card{background:white;border:1px solid var(--line);padding:15px;border-radius:16px;margin:10px 0}.qty{width:86px;padding:9px;border:1px solid var(--line);border-radius:10px;text-align:center}.small-btn{border:0;background:#e8f2ec;color:var(--green);font-weight:700;padding:9px 12px;border-radius:10px}.error{color:var(--red);font-size:13px}.success{color:var(--green);font-size:13px}.footer{font-size:11px;color:#89958f;text-align:center;margin-top:30px;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f1f6f2;padding:14px;border-radius:14px}.stat b{font-size:23px;display:block;margin-top:5px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:30px 28px}}
+.field,.small-btn { min-height: 44px; }
+.tabs { flex-wrap: wrap; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline: 3px solid #28765f; outline-offset: 2px; }
+.notice,.muted { color: #4d6259; }
+.vote-option { width: 100%; padding: 8px; border: 1px solid transparent; background: #f5f8f4; border-radius: 12px; }
+.vote-option span,.vote-option strong { display: block; }
+.vote-option[aria-pressed="true"] { border-color: #28765f; background: #e8f4ec; }
+.qr-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 240px),1fr)); gap: 12px; }
+.qr-card { text-align: center; overflow-wrap: anywhere; }
+.qr-card img { display: block; width: 100%; max-width: 360px; height: auto; margin: auto; }
+@media print { .no-print { display: none; } .qr-card { break-inside: avoid; } body,.wrap { background: #fff; } }
