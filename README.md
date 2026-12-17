@@ -14,7 +14,7 @@
 1. Node.js 22 이상에서 `npm ci`를 실행합니다.
 2. 홍익매점 프로젝트의 공개 URL과 anon 키는 기본값으로 연결했습니다. 다른 환경을 이용할 때는 `.env.example`을 `.env.local`로 복사하여 해당 URL과 공개 키로 교체합니다.
 3. 다른 새 데이터베이스에서는 SQL Editor에서 `supabase.sql`, `supabase_student_credit.sql`, `supabase_beta.sql`, `supabase_student_login.sql` 순서로 실행합니다. 이전 베타 SQL까지 적용한 프로젝트에는 `supabase_student_login.sql`을 추가로 실행합니다.
-4. 학생 회원가입은 `hongik-register` Edge Function이 이메일 전송 없이 학생 인증 계정을 생성합니다. `supabase_signup_rate_limit.sql`을 적용하고 `supabase/functions/hongik-register/index.ts`를 배포합니다. 브라우저에는 공개 anon 키만 사용합니다. 학생 비밀번호는 최소 8자입니다.
+4. 관리자 권한 조회 함수의 접근을 제한하려면 `supabase_admin_hardening.sql`을 적용합니다. 학생 회원가입은 `hongik-register` Edge Function이 이메일 전송 없이 학생 인증 계정을 생성합니다. `supabase_signup_rate_limit.sql`을 적용하고 `supabase/functions/hongik-register/index.ts`를 배포합니다. 브라우저에는 공개 anon 키만 사용합니다. 학생 비밀번호는 최소 8자입니다.
 5. 관리자 아이디는 `관리자`이며 운영용 초기 비밀번호는 별도로 전달합니다. 다른 프로젝트에 설치할 때 Supabase Auth에서 `manager@staff.hongik.invalid` 계정을 만들고 다음 SQL의 UUID를 해당 계정 UUID로 바꿔 실행합니다.
 
 ```sql
