@@ -76,9 +76,18 @@ export default function Home(){
   }
   setAccountBusy(true);
   try {
-   const {data,error}=signingUp
-    ? await supabase.auth.signUp({email:address,password,options:{data:{student_name:name}}})
-    : await supabase.auth.signInWithPassword({email:address,password});
+   if(signingUp){
+    const result=await supabase.functions.invoke("hongik-register",{body:{id:loginId,password,name}});
+    if(result.error){
+     let code="";
+     try { code=(await result.error.context?.json())?.code ?? ""; } catch { /* Network failure. */ }
+     setAccountMessage(code==="duplicate_id"?"이미 사용 중인 아이디예요. 다른 아이디를 선택해 주세요."
+       :code==="rate_limited"?"가입 요청이 많아요. 잠시 뒤 다시 시도해 주세요."
+       :"가입하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+     return;
+    }
+   }
+   const {data,error}=await supabase.auth.signInWithPassword({email:address,password});
    if(error){
     if(signingUp&&(error.code==="user_already_exists"||error.code==="email_exists")){
      setAccountMessage("이미 사용 중인 아이디예요. 다른 아이디를 선택해 주세요.");

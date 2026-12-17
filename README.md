@@ -12,10 +12,10 @@
 ## 실행과 배포
 
 1. Node.js 22 이상에서 `npm ci`를 실행합니다.
-2. `.env.example`을 `.env.local`로 복사하고 Supabase 프로젝트 URL과 공개 키를 넣습니다. 배포 서비스에도 같은 두 환경변수를 설정합니다.
-3. 새 데이터베이스에서는 SQL Editor에서 `supabase.sql`, `supabase_student_credit.sql`, `supabase_beta.sql`, `supabase_student_login.sql` 순서로 실행합니다. 이전 베타 SQL까지 적용한 프로젝트에는 `supabase_student_login.sql`을 추가로 실행합니다.
-4. 이 앱 전용 Supabase 프로젝트의 Authentication 이메일 제공업체에서 회원가입을 허용하고 **Confirm email**을 끕니다. 학생용 앱은 인증 내부에서만 아이디를 `아이디@students.hongik.invalid` 주소로 변환합니다. 이 주소는 메일을 받을 수 없으며 학생은 주소를 입력하지 않습니다. Supabase 비밀번호 최소 길이는 앱 안내와 맞춰 8자로 설정합니다.
-5. Supabase Auth에서 매점 관리자 계정을 만들고 다음 SQL의 UUID를 해당 계정 UUID로 바꿔 실행합니다.
+2. 홍익매점 프로젝트의 공개 URL과 anon 키는 기본값으로 연결했습니다. 다른 환경을 이용할 때는 `.env.example`을 `.env.local`로 복사하여 해당 URL과 공개 키로 교체합니다.
+3. 다른 새 데이터베이스에서는 SQL Editor에서 `supabase.sql`, `supabase_student_credit.sql`, `supabase_beta.sql`, `supabase_student_login.sql` 순서로 실행합니다. 이전 베타 SQL까지 적용한 프로젝트에는 `supabase_student_login.sql`을 추가로 실행합니다.
+4. 학생 회원가입은 `hongik-register` Edge Function이 이메일 전송 없이 학생 인증 계정을 생성합니다. `supabase_signup_rate_limit.sql`을 적용하고 `supabase/functions/hongik-register/index.ts`를 배포합니다. 브라우저에는 공개 anon 키만 사용합니다. 학생 비밀번호는 최소 8자입니다.
+5. 관리자 아이디는 `관리자`이며 운영용 초기 비밀번호는 별도로 전달합니다. 다른 프로젝트에 설치할 때 Supabase Auth에서 `manager@staff.hongik.invalid` 계정을 만들고 다음 SQL의 UUID를 해당 계정 UUID로 바꿔 실행합니다.
 
 ```sql
 insert into public.admin_users(user_id)
