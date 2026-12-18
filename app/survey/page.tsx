@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import NoticePopup from "@/components/notice-popup";
 
 type Product = { id: string; name: string; emoji: string | null };
 type Choice = { product_id: string; purchase_intent: string; quantity: number };
@@ -10,6 +11,7 @@ type Choice = { product_id: string; purchase_intent: string; quantity: number };
 export default function Survey() {
   const [state, setState] = useState<"loading" | "register" | "ready" | "done" | "error">("loading");
   const [items, setItems] = useState<Product[]>([]);
+  const [studentId, setStudentId] = useState<string | null>(null);
   const [choices, setChoices] = useState<Choice[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -23,6 +25,7 @@ export default function Survey() {
       .select("user_id").eq("user_id", session.user.id).maybeSingle();
     if (error) return setState("error");
     if (!profile) return setState("register");
+    setStudentId(profile.user_id);
     const [ballot, products] = await Promise.all([
       supabase.from("beta_ballots").select("student_id").eq("student_id", session.user.id).maybeSingle(),
       supabase.from("products").select("id,name,emoji").eq("active", true).eq("is_ice_cream", true).order("sort_order"),
@@ -59,6 +62,7 @@ export default function Survey() {
   }
 
   return <main className="wrap">
+    {studentId && <NoticePopup userId={studentId} />}
     <header className="brand">🍦 홍익매점 학생용</header>
     <section className="hero"><h1>아이스크림 투표</h1><p>첫 투표를 완료하면 재고와 내 외상 기록을 이용할 수 있어요.</p></section>
     {state === "loading" && <p role="status">투표 정보를 확인하는 중…</p>}

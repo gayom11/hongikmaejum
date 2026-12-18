@@ -19,3 +19,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { 
 .qr-card { text-align: center; overflow-wrap: anywhere; }
 .qr-card img { display: block; width: 100%; max-width: 360px; height: auto; margin: auto; }
 @media print { .no-print { display: none; } .qr-card { break-inside: avoid; } body,.wrap { background: #fff; } }
+
+
+.signup-id-warning { color:#b42318; font-weight:700; font-size:14px; line-height:1.6; }
+.remember-id { display:flex; align-items:center; gap:8px; margin-top:15px; min-height:44px; font-size:14px; }
+.remember-id input { width:18px; height:18px; accent-color:var(--green); }
+.notice-dialog { width:min(calc(100% - 24px), 470px); max-height:85dvh; padding:20px; border:1px solid var(--line); border-radius:20px; color:var(--ink); background:white; overflow:auto; }
+.notice-dialog::backdrop { background:rgba(15,35,29,.55); }
+.notice-dialog-header h2 { margin:0; font-size:20px; }
+.notice-close { font-size:24px; min-width:44px; line-height:1; }
+.notice-popup-item { border-top:1px solid var(--line); padding:12px 0; }
+.notice-popup-item h3 { margin:4px 0; }
+.notice-body { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; }
+.notice-textarea { font:inherit; resize:vertical; }
+.vote-detail { display:grid; gap:4px; padding:10px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+details summary { cursor:pointer; font-weight:700; color:var(--green); padding:10px 0; }

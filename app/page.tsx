@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { formatDate, won } from "@/lib/format";
 import {studentAuthAddress,STUDENT_ID_PATTERN,STUDENT_PASSWORD_MIN,STUDENT_PASSWORD_MAX_BYTES} from "@/lib/student-auth";
 import { isConfigured, supabase } from "@/lib/supabase";
+import NoticePopup, { resetNoticeSession } from "@/components/notice-popup";
+import { loadSavedId, saveLoginId } from "@/lib/login-memory";
 
 type Product={id:string;name:string;description:string|null;stock_count:number;low_stock_threshold:number;active:boolean;emoji:string|null;sort_order:number;price_won:number|null;restock_date:string|null};
 type Student={user_id:string;login_id:string|null;student_number:string|null;name:string};
@@ -17,6 +19,7 @@ export default function Home(){
  const [profile,setProfile]=useState<Student|null>(null);
  const [loginId,setLoginId]=useState("");
  const [password,setPassword]=useState("");
+ const [rememberId,setRememberId]=useState(false);
  const [signingUp,setSigningUp]=useState(false);
  const [accountBusy,setAccountBusy]=useState(false);
  const [accountMessage,setAccountMessage]=useState("");
@@ -33,7 +36,7 @@ export default function Home(){
  const [creditBusy,setCreditBusy]=useState(false);
  const [editingCredit,setEditingCredit]=useState<string|null>(null);
 
- useEffect(()=>{loadProducts();checkStudent();},[]);
+ useEffect(()=>{const saved=loadSavedId("student");setLoginId(saved);setRememberId(Boolean(saved));loadProducts();checkStudent();},[]);
  async function loadProducts(){
   if(!supabase){setLoading(false);return;}
   const {data,error}=await supabase.from("products").select("id,name,description,stock_count,low_stock_threshold,active,emoji,sort_order,price_won,restock_date").eq("active",true).order("sort_order");
@@ -99,6 +102,8 @@ export default function Home(){
    }else if(!data.session){
     setAccountMessage("가입이 완료되지 않았어요. 매점에 가입 설정을 확인해 달라고 알려 주세요.");
    }else{
+    if(data.user){resetNoticeSession(data.user.id);}
+    saveLoginId("student",loginId.trim().toLowerCase(),rememberId);
     window.location.replace("/");
    }
   }catch{
@@ -171,12 +176,16 @@ export default function Home(){
         pattern={STUDENT_ID_PATTERN} value={loginId} onChange={e=>setLoginId(e.target.value)}
         aria-describedby={signingUp?"student-id-hint":undefined}/>
     </label>
-    {signingUp&&<p id="student-id-hint" className="muted">영문, 숫자, 밑줄 4~20자. 영문 대소문자는 구분하지 않아요.</p>}
+    {signingUp&&<div id="student-id-hint">
+      <p className="signup-id-warning">외상 기능의 원활한 사용을 위해 아이디는 학번과 이름이 보일 수 있도록 만들어 주세요.</p>
+      <p className="muted">예: 10101_honggildong (이름은 영문으로). 영문, 숫자, 밑줄 4~20자. 영문 대소문자는 구분하지 않아요.</p>
+    </div>}
     <label className="label">비밀번호
       <input required className="field" type="password" autoComplete={signingUp?"new-password":"current-password"}
         minLength={signingUp?STUDENT_PASSWORD_MIN:undefined} value={password} onChange={e=>setPassword(e.target.value)}/>
     </label>
     {signingUp&&<p className="muted">비밀번호는 8자 이상으로 설정해 주세요.</p>}
+    <label className="remember-id"><input type="checkbox" checked={rememberId} onChange={e=>{setRememberId(e.target.checked);if(!e.target.checked)saveLoginId("student","",false);}}/> 아이디 저장</label>
     <button className="btn" disabled={accountBusy}>{accountBusy?"처리 중…":signingUp?"가입하고 투표하기":"로그인"}</button>
     <button type="button" className="btn secondary" disabled={accountBusy} onClick={()=>{
       setSigningUp(value=>!value);setPassword("");setAccountMessage("");
@@ -185,7 +194,7 @@ export default function Home(){
   {accountMessage&&<p role="alert" className="error">{accountMessage}</p>}
  </main>;
 
- return <main className="wrap"><header><div className="brand">🍦 홍익매점 학생용</div>{profile&&<button className="small-btn" onClick={signOut}>로그아웃</button>}</header>
+ return <main className="wrap">{profile&&<NoticePopup userId={profile.user_id}/>}<header><div className="brand">🍦 홍익매점 학생용</div>{profile&&<button className="small-btn" onClick={signOut}>로그아웃</button>}</header>
  <section className="hero"><small>홍익매점</small><h1>{profile?`${profile.name} 학생, 환영해요!`:"오늘 먹고 싶은 아이스크림을 찾아보세요!"}</h1><p>{profile ? "학생 아이디 " + (profile.login_id || profile.student_number || "기존 계정") : "매점 상품과 재고를 확인해 보세요."}</p></section>
  <nav className="tabs"><Link className="active" href="/">재고 확인</Link><Link href="/survey">수요조사</Link><a href="#credit">외상 기록장</a></nav>
  <div className="section-title">매점 상품</div>
